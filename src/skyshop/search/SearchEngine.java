@@ -2,40 +2,33 @@ package skyshop.search;
 
 
 import skyshop.searchable.Searchable;
+import java.util.LinkedList;
+import java.util.List;
 
 public class SearchEngine {
-    private final Searchable[] searchables;
-    private int size = 0;
+    private final List <Searchable> searchables;
 
-    public SearchEngine(int count){
-        searchables = new Searchable[count];
+    public SearchEngine(){
+        searchables = new LinkedList<>();
+
     }
 
     public void add(Searchable name){
-        if (size < searchables.length){
-            searchables[size++] = name;
-        }else {
-            System.out.println("превышен лимит");
-        }
+        searchables.add(name);
     }
 
-    private Searchable[] search(String search){
-        Searchable[] results = new Searchable[5];
-        int count =0;
+    private List <Searchable> search(String search){
+        List <Searchable> result = new LinkedList<>();
         for (Searchable item : searchables) {
             if (item != null && item.searchTerm().contains(search)){
-                if (count < results.length){
-                    results[count++] = item;
-                }else {
-                    break;
-                }
+                    result.add(item);
             }
         }
-        return results;
+        return result;
     }
 
     public void printSearchResult(String name){
-        Searchable[] results = search(name);
+        List <Searchable> results = search(name);
         for(Searchable item : results){
             if (item != null){
                 System.out.println(item.searchTerm());
