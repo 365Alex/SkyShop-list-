@@ -46,7 +46,7 @@ public class App {
         Article articleTwo = new Article("Title", "text");
         Article articleThree = new Article("Title", "text");
 
-        SearchEngine searchEngine = new SearchEngine(5);
+        SearchEngine searchEngine = new SearchEngine();
         searchEngine.add(articleOne);
         searchEngine.add(articleTwo);
         searchEngine.add(articleThree);
@@ -82,7 +82,7 @@ public class App {
             System.out.println(e.getMessage());
         }
 
-        SearchEngine searchOne = new SearchEngine(5);
+        SearchEngine searchOne = new SearchEngine();
         searchOne.add(new SimpleProduct("молоко 3,2%", 89));
         searchOne.add(new SimpleProduct("молоко 2,5%", 79));
         searchOne.add(new SimpleProduct("молоко обезжиренное", 69));
