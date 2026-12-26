@@ -10,21 +10,36 @@ import skyshop.search.SearchEngine;
 import skyshop.searchable.Searchable;
 import skyshop.simpleProduct.SimpleProduct;
 
+import java.util.List;
+
 public class App {
     public static void main(String[] args) {
         Product one = new DiscountedProduct("сыр", 260, 2);
         Product two = new SimpleProduct("макароны", 64);
         Product three = new DiscountedProduct("рыба", 210, 3);
         Product four = new FixPriceProduct("конфеты");
-       ProductBasket basket = new ProductBasket(4);
+        Product five = new SimpleProduct("сыр", 320);
+        Product six = new DiscountedProduct("сыр", 360, 5);
+       ProductBasket basket = new ProductBasket();
        basket.add(one);
        basket.add(two);
        basket.add(three);
        basket.add(four);
-       basket.printBasket();
        basket.printResultSearchName("сало");
-       basket.clear();
-       basket.printBasket();
+        basket.add(five);
+        basket.add(six);
+        basket.printBasket();
+        System.out.println();
+        List<String> deletedCheese = basket.deletingProductByName("сыр");
+        System.out.println("Удаленные продукты: " + deletedCheese);
+        System.out.println();
+        basket.printBasket();
+        List<String> deletedCarrot = basket.deletingProductByName("морковь");
+        if (deletedCarrot.isEmpty()) {
+            System.out.println("Список пуст");
+        }
+        basket.printBasket();
+        basket.clear();
         System.out.println();
 
         Article articleOne = new Article("Title", "text");
@@ -38,7 +53,7 @@ public class App {
         searchEngine.printSearchResult("text");
         searchEngine.printSearchResult("сыр");
 
-        ProductBasket basketTwo = new ProductBasket(2);
+        ProductBasket basketTwo = new ProductBasket();
 
         try {
             SimpleProduct productOne = new SimpleProduct("", 20);

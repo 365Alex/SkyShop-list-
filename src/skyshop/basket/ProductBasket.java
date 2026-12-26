@@ -3,44 +3,45 @@ package skyshop.basket;
 
 import skyshop.product.Product;
 
-public class ProductBasket {
-    private final Product[] products;
-    int size;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
 
-    public ProductBasket(int basket) {
-        products = new Product[basket];
-        this.size = 0;
+public class ProductBasket {
+    private final List <Product> products;
+
+
+    public ProductBasket() {
+        products = new LinkedList<>();
+
     }
 
     public void add(Product product) {
-        if (size < products.length) {
-            products[size++] = product;
-        } else  {
-            System.out.println("Корзина заполнена");
-        }
+      if (product != null){
+          products.add(product);
+      }else {
+          System.out.println("Нельзя добавить продукт null");
+      }
     }
 
     public int totalBasket() {
         int result = 0;
-        for (int i = 0; i < size; i++) {
-            result = result + products[i].getPrice();
+        for (int i = 0; i < products.size(); i++) {
+            result = result + products.get(i).getPrice();
         }
         return result;
     }
 
     public void printBasket() {
-        if (size == 0) {
+        if (products.isEmpty()) {
             System.out.println("В корзине пусто");
             return;
         }
 
-
-
-
         int specialCount = 0;
-        for (int i = 0; i < size; i++) {
-            System.out.println(products[i].toString());
-            if (products[i].isSpecial()){
+        for (int i = 0; i < products.size(); i++) {
+            System.out.println(products.get(i).toString());
+            if (products.get(i).isSpecial()){
                 specialCount++;
             }
         }
@@ -57,21 +58,27 @@ public class ProductBasket {
     }
 
     boolean searchName(String name) {
-        for (int i = 0; i < size; i++) {
-            if (products[i].getName().equalsIgnoreCase(name)) {
-                return true;
-            }
+        for (Product p : products) {
+            if (p.getName().equalsIgnoreCase(name)) return true;
         }
         return false;
     }
 
-    public void clear(){
-        for (int i = 0; i < size; i++) {
-            if (products[i] != null){
-                products[i] = null;
-                size = 0;
+    public List <String> deletingProductByName(String name){
+        List <String> deleteProducts = new LinkedList<>();
+        Iterator<Product> iterator = products.iterator();
+        while (iterator.hasNext()){
+            Product product = iterator.next();
+            if (product.getName().equalsIgnoreCase(name)){
+                deleteProducts.add(product.getName());
+                iterator.remove();
             }
         }
+        return  deleteProducts;
+    }
+
+    public void clear(){
+       products.clear();
         System.out.println("Корзина очищена");
     }
 

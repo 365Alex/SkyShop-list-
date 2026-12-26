@@ -16,12 +16,6 @@ public abstract class Product extends IOException implements Searchable {
 
     }
 
-    private void nameProductVerification(){
-        if(name == null || name.isBlank()){
-            throw new IllegalArgumentException();
-        }
-    }
-
     public String getNameProduct() {
         return name;
     }
